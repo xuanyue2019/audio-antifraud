@@ -1,0 +1,27 @@
+paths:
+  train_data: data/sample_calls.jsonl
+  save_dir: checkpoints
+model:
+  audio:
+    sample_rate: 16000
+    n_mels: 64
+    n_fft: 1024
+    hop_length: 256
+    max_duration: 4.0
+    conv_channels: [16, 32]
+  text:
+    vocab_size: 4096
+    embedding_dim: 128
+    hidden_dim: 192
+    max_tokens: 64
+  metadata_dim: 10
+  fusion_hidden: 256
+  dropout: 0.2
+training:
+  batch_size: 4
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  num_epochs: 20
+  reward_weight: 0.2
+  val_split: 0.33
+  grad_clip: 5.0
